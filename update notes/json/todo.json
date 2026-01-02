@@ -1,0 +1,287 @@
+{
+  "project": "personal-notes-backend",
+  "version": "1.0.0",
+  "date": "2026-01-02",
+  "status": "Planning & Implementation",
+  
+  "overview": {
+    "description": "Backend API untuk aplikasi catatan pribadi yang aman dan scalable",
+    "tech_stack": {
+      "runtime": "Node.js 18+",
+      "framework": "Express.js 4.18",
+      "database": "PostgreSQL 15+",
+      "auth": "JWT",
+      "testing": "Jest + Supertest"
+    },
+    "target": "Web, Mobile, Desktop applications"
+  },
+
+  "milestones": [
+    {
+      "phase": "Foundation",
+      "version": "v1.0.0",
+      "status": "In Progress",
+      "tasks": [
+        {
+          "id": 1,
+          "category": "Setup",
+          "title": "Project Initialization",
+          "tasks": [
+            "Initialize npm project",
+            "Install dependencies (express, pg, bcrypt, jwt, etc)",
+            "Setup .env configuration",
+            "Create .gitignore",
+            "Setup project structure"
+          ],
+          "status": "✅ Done"
+        },
+        {
+          "id": 2,
+          "category": "Database",
+          "title": "Database Schema Design",
+          "tasks": [
+            "Design users table",
+            "Design notes table with soft delete",
+            "Design tags table",
+            "Design note_tags junction table (many-to-many)",
+            "Create database triggers for timestamps",
+            "Create views for optimized queries"
+          ],
+          "status": "📝 Planned"
+        },
+        {
+          "id": 3,
+          "category": "Authentication",
+          "title": "User Authentication System",
+          "tasks": [
+            "User registration endpoint",
+            "Email validation",
+            "Password hashing with bcrypt",
+            "Login endpoint dengan JWT",
+            "JWT middleware untuk protected routes",
+            "Get profile endpoint",
+            "Update profile endpoint",
+            "Change password endpoint"
+          ],
+          "status": "📝 Planned"
+        },
+        {
+          "id": 4,
+          "category": "Notes",
+          "title": "Note Management (CRUD)",
+          "tasks": [
+            "Create note endpoint",
+            "Get all notes with pagination",
+            "Get single note by ID",
+            "Update note endpoint",
+            "Delete note (soft delete)",
+            "Search notes by title/content",
+            "Pin/unpin note endpoint",
+            "Archive/unarchive note endpoint",
+            "Filter by tags",
+            "Sort by date/title/pinned"
+          ],
+          "status": "📝 Planned"
+        },
+        {
+          "id": 5,
+          "category": "Tags",
+          "title": "Tag System",
+          "tasks": [
+            "Create tag endpoint",
+            "Get all tags",
+            "Attach tags to note",
+            "Remove tags from note",
+            "Get notes by tag",
+            "Tag usage statistics",
+            "Update tag name",
+            "Delete tag"
+          ],
+          "status": "📝 Planned"
+        },
+        {
+          "id": 6,
+          "category": "Export",
+          "title": "Data Export",
+          "tasks": [
+            "Export notes to CSV",
+            "Export tags to CSV",
+            "Export all data to JSON (backup)",
+            "Filter export by date range",
+            "Include/exclude archived notes"
+          ],
+          "status": "📝 Planned"
+        },
+        {
+          "id": 7,
+          "category": "Testing",
+          "title": "API Testing Automation",
+          "tasks": [
+            "Setup Jest and Supertest",
+            "Health check tests",
+            "Authentication tests (register, login, profile)",
+            "Note CRUD tests",
+            "Tag CRUD tests",
+            "Search and filter tests",
+            "Export tests",
+            "Error handling tests",
+            "Coverage report generation"
+          ],
+          "status": "📝 Planned"
+        },
+        {
+          "id": 8,
+          "category": "Documentation",
+          "title": "Complete Documentation",
+          "tasks": [
+            "API_DOCS.md - All endpoints documentation",
+            "DATABASE.md - Schema and relations",
+            "TESTING_GUIDE.md - How to run tests",
+            "LEARNING_GUIDE.md - Indonesian learning guide",
+            "POSTMAN.json - Postman collection",
+            "README.md - Project overview",
+            "how to run.md - Installation guide",
+            "CHANGELOG.md - Version history"
+          ],
+          "status": "📝 Planned"
+        }
+      ]
+    }
+  ],
+
+  "api_endpoints": {
+    "health": {
+      "GET /api/health": "Health check"
+    },
+    "auth": {
+      "POST /api/auth/register": "Register new user",
+      "POST /api/auth/login": "Login user",
+      "GET /api/auth/profile": "Get user profile",
+      "PUT /api/auth/profile": "Update profile",
+      "PUT /api/auth/password": "Change password"
+    },
+    "notes": {
+      "GET /api/notes": "List all notes (paginated)",
+      "POST /api/notes": "Create new note",
+      "GET /api/notes/:id": "Get note by ID",
+      "PUT /api/notes/:id": "Update note",
+      "DELETE /api/notes/:id": "Delete note (soft)",
+      "GET /api/notes/search": "Search notes",
+      "PATCH /api/notes/:id/pin": "Pin/unpin note",
+      "PATCH /api/notes/:id/archive": "Archive/unarchive note"
+    },
+    "tags": {
+      "GET /api/tags": "List all tags",
+      "POST /api/tags": "Create tag",
+      "PUT /api/tags/:id": "Update tag",
+      "DELETE /api/tags/:id": "Delete tag",
+      "GET /api/tags/:id/notes": "Get notes by tag",
+      "GET /api/tags/stats": "Tag usage statistics"
+    },
+    "export": {
+      "GET /api/export/notes/csv": "Export notes to CSV",
+      "GET /api/export/tags/csv": "Export tags to CSV",
+      "GET /api/export/backup/json": "Full backup to JSON"
+    }
+  },
+
+  "database_tables": {
+    "users": {
+      "columns": ["id", "email", "password_hash", "name", "created_at", "updated_at"],
+      "description": "User accounts"
+    },
+    "notes": {
+      "columns": [
+        "id", 
+        "user_id",
+        "title", 
+        "content", 
+        "is_pinned", 
+        "is_archived",
+        "created_at",
+        "updated_at",
+        "deleted_at"
+      ],
+      "description": "User notes with soft delete capability"
+    },
+    "tags": {
+      "columns": ["id", "user_id", "name", "created_at"],
+      "description": "User-created tags"
+    },
+    "note_tags": {
+      "columns": ["note_id", "tag_id", "created_at"],
+      "description": "Many-to-many relationship between notes and tags"
+    }
+  },
+
+  "file_structure": {
+    "root": [
+      "package.json",
+      "server.js",
+      ".env.example",
+      ".gitignore",
+      "LICENSE",
+      "README.md",
+      "CHANGELOG.md",
+      "COMMIT_GUIDE.md",
+      "how to run.md"
+    ],
+    "src": {
+      "app.js": "Express app configuration",
+      "config": ["db.js", "schema.sql", "seed.js"],
+      "middleware": ["auth.js", "errorHandler.js", "logger.js", "validators.js"],
+      "routes": ["health.js", "auth.js", "note.js", "tag.js", "export.js"],
+      "controllers": ["authController.js", "noteController.js", "tagController.js", "exportController.js"],
+      "services": ["authService.js", "noteService.js", "tagService.js", "exportService.js"]
+    },
+    "docs": [
+      "API_DOCS.md",
+      "DATABASE.md",
+      "LEARNING_GUIDE.md",
+      "TESTING_GUIDE.md",
+      "POSTMAN.json"
+    ],
+    "tests": [
+      "api.test.js",
+      "jest.config.js",
+      "setup.js",
+      "run-tests.js"
+    ]
+  },
+
+  "testing_strategy": {
+    "framework": "Jest + Supertest",
+    "categories": [
+      "Health Check (2 tests)",
+      "Authentication (12 tests)",
+      "Notes CRUD (15 tests)",
+      "Tags (8 tests)",
+      "Search & Filter (5 tests)",
+      "Export (2 tests)"
+    ],
+    "total_tests": "40+ test cases",
+    "coverage_goal": ">80%"
+  },
+
+  "next_steps": [
+    "Complete database schema implementation",
+    "Implement all authentication endpoints",
+    "Implement note CRUD operations",
+    "Implement tag system",
+    "Write comprehensive tests",
+    "Complete all documentation",
+    "Create seeder for demo data",
+    "Prepare for deployment"
+  ],
+
+  "deployment_ready_features": [
+    "Environment variable configuration",
+    "Error handling middleware",
+    "Input validation",
+    "Security headers (Helmet)",
+    "CORS configuration",
+    "Logging system",
+    "Graceful shutdown",
+    "Database connection pooling"
+  ]
+}
